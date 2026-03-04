@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🌹 Chúc Mừng 8/3 — Lớp 10A4</title>
+  <meta name="description" content="Lời chúc mừng Ngày Quốc tế Phụ nữ 8/3 từ các bạn nam Lớp 10A4"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&family=Pinyon+Script&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <canvas id="bg-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div id="music-btn" class="music-btn" onclick="toggleMusic()" title="Bật/tắt nhạc nền">
+    <span id="music-icon">🎵</span>
+  </div>
+  <audio id="bg-music" loop>
+    <source src="https://cdn.pixabay.com/audio/2024/01/09/audio_8b2dd4e862.mp3" type="audio/mpeg"/>
+  </audio>
+
+  <div id="page-entry" class="page active">
+    <div class="entry-scene">
+
+      <div class="floating-hearts" id="floating-hearts"></div>
+
+      <div class="entry-eyebrow">
+        <i></i>
+        Ngày Quốc Tế Phụ Nữ
+        <i></i>
+      </div>
+
+      <div class="entry-headline">8 tháng 3</div>
+
+      <div class="entry-sub">
+        <span id="typewriter-text"></span><span class="typewriter-cursor">|</span>
+      </div>
+
+      <div class="countdown-wrap" id="countdown-wrap">
+        <div class="countdown-label">Đếm ngược đến 8/3</div>
+        <div class="countdown-boxes" id="countdown-boxes"></div>
+      </div>
+
+      <div class="entry-card">
+        <div class="field-label">Tên của bạn</div>
+        <div class="entry-input-wrap">
+          <span class="entry-input-icon">🌸</span>
+          <input
+            type="text" id="name-input" class="entry-input"
+            placeholder="Nhập tên để nhận lời chúc…"
+            maxlength="50" autocomplete="off"
+          />
+        </div>
+        <div class="entry-err" id="entry-err"></div>
+
+        <button class="btn-enter" id="btn-enter" onclick="handleEnter()">
+          <span class="btn-enter-text">Nhận lời chúc của tôi &nbsp;✦</span>
+          <div class="btn-enter-shine"></div>
+        </button>
+
+        <div class="entry-ornament">
+          <span></span>
+          <em>🌹</em>
+          <span></span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="page-wish" class="page">
+    <button class="wish-back" onclick="goPage('page-entry')">
+      ← Quay lại
+    </button>
+
+    <div class="wish-hero">
+      <div class="wish-hero-eyebrow">Gửi đến</div>
+      <div class="wish-hero-name" id="wish-display-name">Bạn</div>
+      <div class="wish-hero-line"></div>
+      <div class="wish-hero-tagline">
+        Những lời chúc từ trái tim · Các bạn nam Lớp 10A4 🌹
+      </div>
+    </div>
+
+    <div class="wish-grid-wrap">
+      <div class="wish-section-title">✦ Lời chúc dành riêng cho bạn</div>
+      <div class="messages-grid" id="messages-grid"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/countdown-gate.js"></script>
+</body>
+</html>

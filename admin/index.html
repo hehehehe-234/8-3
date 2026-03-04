@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>⚜️ Admin — Lớp 10A4</title>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:ital,wght@0,200;0,300;0,400;0,500;1,200;1,300&family=Pinyon+Script&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body class="admin-body">
+
+  <!-- Custom cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- ============================================================
+       PHẦN 1 — ĐĂNG NHẬP
+  ============================================================ -->
+  <div id="login-section" class="admin-login-page">
+    <div class="login-card">
+      <div class="login-brand">
+        <i></i>
+        Lớp 10A4 · Admin
+        <i></i>
+      </div>
+      <div class="login-title">Quản trị</div>
+      <div class="login-desc">Nhập thông tin để truy cập bảng điều khiển</div>
+
+      <input type="text"     id="admin-user" class="login-input" placeholder="Tên đăng nhập" autocomplete="off"/>
+      <input type="password" id="admin-pass" class="login-input" placeholder="Mật khẩu"/>
+      <div class="login-err" id="admin-login-err"></div>
+
+      <button class="btn-login" onclick="handleAdminLogin()">
+        Đăng nhập &nbsp;→
+      </button>
+
+      <a class="login-back" href="../index.html">← Quay về trang chủ</a>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       PHẦN 2 — DASHBOARD
+  ============================================================ -->
+  <div id="dash-section" style="display:none;">
+
+    <!-- Topbar -->
+    <div class="admin-topbar">
+      <div class="topbar-left">
+        <span class="topbar-logo">🌹</span>
+        <span class="topbar-title">Lớp 10A4</span>
+        <span class="topbar-tag">Dashboard</span>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-topbar btn-topbar-gold" onclick="location.href='../index.html'">
+          🌐 Xem trang
+        </button>
+        <button class="btn-topbar btn-topbar-red" onclick="handleLogout()">
+          Đăng xuất
+        </button>
+      </div>
+    </div>
+
+    <!-- Gate Control Panel -->
+    <div class="admin-gate-section" id="gate-control-panel">
+      <div class="admin-gate-title">🔐 Kiểm soát Truy cập Web</div>
+      <div class="admin-gate-desc">Mở web ngay, đặt lại đếm ngược, hoặc đóng web theo ý muốn.</div>
+      <div class="gate-control-row">
+        <span class="gate-status-badge" id="gate-status-badge">…</span>
+        <button class="btn-gate btn-gate-open" onclick="adminOpenSite()">✅ Mở web ngay</button>
+        <button class="btn-gate btn-gate-countdown" onclick="adminResetCountdown()">⏱ Đặt lại đếm ngược</button>
+        <button class="btn-gate btn-gate-close" onclick="adminCloseSitePrompt()">🔒 Đóng web</button>
+      </div>
+      <div class="gate-close-msg-row" id="gate-close-msg-row" style="display:none;">
+        <input type="text" class="gate-close-msg-input" id="gate-close-msg-input"
+          placeholder="Thông báo khi đóng (vd: Trang tạm đóng để bảo trì…)" maxlength="120"/>
+        <button class="btn-gate btn-gate-close" onclick="adminCloseSiteConfirm()">Xác nhận đóng</button>
+        <button class="btn-gate btn-gate-countdown" onclick="cancelCloseSite()">Hủy</button>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="admin-stats">
+      <div class="stat-card">
+        <div class="stat-icon">💌</div>
+        <div class="stat-label">Tổng lời chúc</div>
+        <div class="stat-value" id="stat-total">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✦</div>
+        <div class="stat-label">Đang hiển thị</div>
+        <div class="stat-value" id="stat-active">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">◌</div>
+        <div class="stat-label">Đã ẩn</div>
+        <div class="stat-value" id="stat-hidden">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">👤</div>
+        <div class="stat-label">Người gửi</div>
+        <div class="stat-value" id="stat-authors">—</div>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="admin-toolbar">
+      <input
+        type="text" id="admin-search" class="admin-search"
+        placeholder="Tìm kiếm lời chúc, tên người gửi…"
+        oninput="filterTable()"
+      />
+      <select id="admin-filter" class="admin-filter" onchange="filterTable()">
+        <option value="all">Tất cả</option>
+        <option value="active">Đang hiển thị</option>
+        <option value="hidden">Đã ẩn</option>
+      </select>
+      <button class="btn-toolbar btn-toolbar-ghost" onclick="loadAdminData()">↻ Tải lại</button>
+      <button class="btn-toolbar btn-toolbar-primary" onclick="openAddModal()">＋ Thêm lời chúc</button>
+    </div>
+
+    <!-- Table -->
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Người gửi</th>
+            <th>Lời chúc</th>
+            <th>Thời gian</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="admin-tbody">
+          <tr><td colspan="6" class="admin-empty">Đang tải…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- ============================================================
+       MODAL — THÊM / CHỈNH SỬA
+  ============================================================ -->
+  <div class="modal-overlay" id="modal-msg">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-title" id="modal-title">✦ Thêm lời chúc</div>
+      <input type="hidden" id="modal-id"/>
+      <label>Người gửi</label>
+      <input type="text" id="modal-author" placeholder="Tên bạn nam…" maxlength="60"/>
+      <label>Lời chúc</label>
+      <textarea id="modal-content" placeholder="Viết lời chúc thật ý nghĩa…"></textarea>
+      <label>Trạng thái</label>
+      <select id="modal-status">
+        <option value="active">Hiển thị</option>
+        <option value="hidden">Ẩn</option>
+      </select>
+      <div class="modal-actions">
+        <button class="btn-modal-cancel" onclick="closeModal()">Hủy</button>
+        <button class="btn-modal-save"   onclick="saveMessage()">Lưu ✦</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/admin.js"></script>
+  <script src="../js/admin-gate.js"></script>
+</body>
+</html>
